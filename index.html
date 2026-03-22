@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tannu Mishra — Fashion Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f8f4ef;
+    --ivory: #fdfaf6;
+    --dark: #1a1510;
+    --charcoal: #2e2820;
+    --gold: #b8963e;
+    --gold-light: #d4b06a;
+    --muted: #8a7d6b;
+    --border: rgba(26,21,16,0.1);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: top 0.08s, left 0.08s;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    mix-blend-mode: normal;
+    transition: background 0.4s, padding 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    padding: 14px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 60px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+    animation: fadeInUp 0.8s ease 0.4s both;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 20px;
+    text-transform: uppercase;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+
+  .hero-desc {
+    margin-top: 32px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--charcoal);
+    max-width: 380px;
+    animation: fadeInUp 0.8s ease 0.7s both;
+  }
+
+  .hero-cta {
+    margin-top: 44px;
+    display: flex; gap: 20px; align-items: center;
+    animation: fadeInUp 0.8s ease 0.9s both;
+  }
+
+  .btn-primary {
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border: 1px solid var(--dark);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%);
+    transition: filter 0.4s;
+  }
+  .hero-img:hover { filter: grayscale(0%); }
+
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--ivory) 0%, transparent 20%);
+    pointer-events: none;
+  }
+
+  /* Floating tag on hero */
+  .hero-float {
+    position: absolute;
+    bottom: 60px; right: 40px;
+    background: rgba(253,250,246,0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 20px 28px;
+    animation: fadeInUp 1s ease 1.2s both;
+  }
+  .hero-float-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-float-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    animation: fadeInUp 1s ease 1.4s both;
+  }
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  .about-images {
+    position: relative;
+    height: 560px;
+  }
+
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%; height: 85%;
+    object-fit: cover;
+    filter: grayscale(10%);
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%; height: 55%;
+    object-fit: cover;
+    border: 8px solid var(--cream);
+    filter: grayscale(10%);
+  }
+
+  .gold-block {
+    position: absolute;
+    top: -20px; right: 20px;
+    width: 70px; height: 70px;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  .about-content {}
+  .about-text {
+    margin-top: 24px;
+    font-size: 0.95rem;
+    line-height: 1.95;
+    color: var(--charcoal);
+  }
+  .about-text + .about-text { margin-top: 18px; }
+
+  .about-stats {
+    display: flex; gap: 40px;
+    margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--ivory); }
+
+  .portfolio-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .portfolio-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: none;
+  }
+
+  .portfolio-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    filter: grayscale(15%);
+  }
+
+  .portfolio-item:hover img {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+  }
+
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,21,16,0.75) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 24px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-label {
+    color: var(--ivory);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark); color: var(--ivory); }
+  #services .section-title { color: var(--ivory); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .service-card {
+    padding: 48px 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.03); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(184,150,62,0.2);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: rgba(253,250,246,0.55);
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { padding-top: 60px; }
+
+  .contact-item {
+    display: flex; gap: 20px;
+    align-items: flex-start;
+    margin-top: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--dark);
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .contact-detail-val {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--dark);
+  }
+  .contact-detail-val a {
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-detail-val a:hover { color: var(--gold); }
+
+  /* Contact form */
+  .contact-form { padding-top: 20px; }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .form-title em { font-style: italic; color: var(--gold); }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: none; height: 100px; }
+
+  .form-btn {
+    margin-top: 28px;
+    background: var(--dark);
+    color: var(--ivory);
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+  }
+  .form-btn:hover { background: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(253,250,246,0.4);
+    padding: 36px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ivory);
+    font-style: italic;
+  }
+  .footer-copy { font-size: 0.72rem; letter-spacing: 0.1em; }
+  .footer-socials { display: flex; gap: 20px; }
+  .footer-socials a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(253,250,246,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--gold); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 100px 24px 40px; }
+    .hero-right { display: none; }
+    section { padding: 70px 24px; }
+    #about, #contact { grid-template-columns: 1fr; gap: 40px; }
+    .about-images { height: 320px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Tannu <span>Mishra</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Fashion Designer · Bangalore, India</div>
+    <h1 class="hero-name">
+      Tannu
+      <em>Mishra</em>
+    </h1>
+    <p class="hero-sub">Couture · Ready-to-Wear · Styling</p>
+    <p class="hero-desc">
+      Crafting garments that tell stories — where elegance meets emotion, and every stitch carries intention. Fashion is not just clothing; it is identity made visible.
+    </p>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-primary">View Collection</a>
+      <a href="#contact" class="btn-ghost">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+      alt="Fashion portrait"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-float">
+      <div class="hero-float-num">5+</div>
+      <div class="hero-float-label">Years of Craft</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-images">
+    <div class="gold-block"></div>
+    <img class="about-img-main"
+      src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80"
+      alt="Design process"/>
+    <img class="about-img-accent"
+      src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80"
+      alt="Fashion detail"/>
+  </div>
+  <div class="about-content">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Passion Woven <em>Into Every Thread</em></h2>
+    <p class="about-text">
+      I am Tannu Mishra, a fashion designer with a deep love for silhouette, texture, and the poetry of fabric. My work bridges traditional Indian craftsmanship with contemporary global aesthetics.
+    </p>
+    <p class="about-text">
+      From bridal couture to editorial styling, I bring a refined eye and a personal touch to every creation. Based in Bangalore, I work with clients across India to help them look and feel extraordinary.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Designs Created</div>
+      </div>
+      <div>
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Recent <em>Collections</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Commission a Piece</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Bridal Couture"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Bridal Couture</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Evening Wear"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Evening Wear</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=600&q=80" alt="Contemporary"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Contemporary</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Editorial"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Editorial</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?w=600&q=80" alt="Ethnic Fusion"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Ethnic Fusion</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Accessories"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">Accessories</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title" style="color:var(--ivory)">Services <em>Tailored For You</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Bridal Couture</div>
+      <p class="service-desc">Custom-designed wedding and bridal ensembles crafted to make your most important day unforgettable. From lehengas to gowns, every detail is yours.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Personal Styling</div>
+      <p class="service-desc">Wardrobe consultation and styling sessions tailored to your personality, body type, and lifestyle — helping you dress with confidence every day.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Custom Garments</div>
+      <p class="service-desc">Bespoke clothing designed from scratch for occasions, events, or everyday wear. Your vision, my craftsmanship — a perfect match.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Create <em>Together</em></h2>
+    <div class="contact-item">
+      <div class="contact-icon">✉</div>
+      <div>
+        <div class="contact-detail-label">Email</div>
+        <div class="contact-detail-val">
+          <a href="mailto:tanumishra487@gmail.com">tanumishra487@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">☎</div>
+      <div>
+        <div class="contact-detail-label">Phone / WhatsApp</div>
+        <div class="contact-detail-val">
+          <a href="tel:+916362694602">+91 63626 94602</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">◎</div>
+      <div>
+        <div class="contact-detail-label">Location</div>
+        <div class="contact-detail-val">Bangalore, India</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Send Me a <em>Message</em></div>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="e.g. Priya Sharma"/>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell me about your project or enquiry…"></textarea>
+    </div>
+    <button class="form-btn" onclick="handleForm(event)">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Tannu Mishra</div>
+  <div class="footer-copy">© 2025 Tannu Mishra. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Pinterest</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 4 + 'px';
+    cursor.style.top  = e.clientY - 4 + 'px';
+    ring.style.left   = e.clientX - 16 + 'px';
+    ring.style.top    = e.clientY - 16 + 'px';
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Contact form
+  function handleForm(e) {
+    e.preventDefault();
+    alert('Thank you for reaching out! Tannu will get back to you soon. ✦');
+  }
+
+  // Intersection observer for subtle reveals
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .portfolio-item, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
